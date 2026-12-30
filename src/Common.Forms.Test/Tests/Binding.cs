@@ -120,18 +120,18 @@ public class Binding
 
 		// Load the state from the model.
 		form.LoadFromBinding();
-		Assert.AreEqual(booleanNode.Value, false);
-		Assert.AreEqual(numberNode.Value, 1);
-		Assert.AreEqual(textNode.Value, "initial");
-		Assert.AreEqual(timestampNode.Value, new DateTime(2000, 1, 1));
-		Assert.AreEqual(fileNode.Value.FileName, "initial");
-		Assert.AreEqual(fileNode.Value.FileContents![0], 1);
-		Assert.AreEqual(fileNode.Value.FileContents![1], 2);
-		Assert.AreEqual(fileNode.Value.FileContents![2], 3);
-		Assert.AreEqual(collectionNode.Instances.Count(), 2);
-		Assert.AreEqual(collectionNode.Instances.First().Tags[IFormNodeBinding.InstanceModelTagName], 1);
-		Assert.AreEqual(collectionNode.Instances.Skip(1).First().Tags[IFormNodeBinding.InstanceModelTagName], 2);
-		Assert.AreEqual(sectionNode.Instance!.Tags[IFormNodeBinding.InstanceModelTagName], 3);
+		Assert.AreEqual(false, booleanNode.Value);
+		Assert.AreEqual(1, numberNode.Value);
+		Assert.AreEqual("initial", textNode.Value);
+		Assert.AreEqual(new DateTime(2000, 1, 1), timestampNode.Value);
+		Assert.AreEqual("initial", fileNode.Value.FileName);
+		Assert.AreEqual(1, fileNode.Value.FileContents![0]);
+		Assert.AreEqual(2, fileNode.Value.FileContents![1]);
+		Assert.AreEqual(3, fileNode.Value.FileContents![2]);
+		Assert.AreEqual(2, collectionNode.Instances.Count());
+		Assert.AreEqual(1, collectionNode.Instances.First().Tags[IFormNodeBinding.InstanceModelTagName]);
+		Assert.AreEqual(2, collectionNode.Instances.Skip(1).First().Tags[IFormNodeBinding.InstanceModelTagName]);
+		Assert.AreEqual(3, sectionNode.Instance!.Tags[IFormNodeBinding.InstanceModelTagName]);
 
 		// Alter the state in the form and write back.
 		booleanNode.Value = true;
@@ -146,14 +146,14 @@ public class Binding
 
 		form.WriteToBinding();
 
-		Assert.AreEqual(booleanTarget, true);
-		Assert.AreEqual(numberTarget, 42);
-		Assert.AreEqual(textTarget, "updated");
-		Assert.AreEqual(timestampTarget, new DateTime(2000, 1, 3));
-		Assert.AreEqual(fileTarget.FileName, "updated");
-		Assert.AreEqual(fileTarget.FileContents![0], 42);
-		Assert.AreEqual(collectionTarget.First(), 4);
-		Assert.AreEqual(sectionTarget, 5);
+		Assert.AreEqual(true, booleanTarget);
+		Assert.AreEqual(42, numberTarget);
+		Assert.AreEqual("updated", textTarget);
+		Assert.AreEqual(new DateTime(2000, 1, 3), timestampTarget);
+		Assert.AreEqual("updated", fileTarget.FileName);
+		Assert.AreEqual(42, fileTarget.FileContents![0]);
+		Assert.AreEqual(4, collectionTarget.First());
+		Assert.AreEqual(5, sectionTarget);
 	}
 
 	[TestMethod]
@@ -213,22 +213,22 @@ public class Binding
 
 		// Load the state from the model.
 		form.LoadFromBinding();
-		Assert.AreEqual(booleanNode.Value, false);
-		Assert.AreEqual(decimalNode.Value, 1);
-		Assert.AreEqual(doubleNode.Value, 1);
-		Assert.AreEqual(floatNode.Value, 1);
-		Assert.AreEqual(longNode.Value, 1);
-		Assert.AreEqual(intNode.Value, 1);
-		Assert.AreEqual(textNode.Value, "initial");
-		Assert.AreEqual(timestampNode.Value, new DateTime(2000, 1, 1));
-		Assert.AreEqual(fileNode.Value.FileName, "initial");
-		Assert.AreEqual(fileNode.Value.FileContents![0], 1);
-		Assert.AreEqual(fileNode.Value.FileContents![1], 2);
-		Assert.AreEqual(fileNode.Value.FileContents![2], 3);
-		Assert.AreEqual(collectionNode.Instances.Count(), 2);
-		Assert.AreEqual(collectionNode.Instances.First().Tags[IFormNodeBinding.InstanceModelTagName], 1);
-		Assert.AreEqual(collectionNode.Instances.Skip(1).First().Tags[IFormNodeBinding.InstanceModelTagName], 2);
-		Assert.AreEqual(sectionNode.Instance!.Tags[IFormNodeBinding.InstanceModelTagName], 3);
+		Assert.AreEqual(false, booleanNode.Value);
+		Assert.AreEqual(1, decimalNode.Value);
+		Assert.AreEqual(1, doubleNode.Value);
+		Assert.AreEqual(1, floatNode.Value);
+		Assert.AreEqual(1, longNode.Value);
+		Assert.AreEqual(1, intNode.Value);
+		Assert.AreEqual("initial", textNode.Value);
+		Assert.AreEqual(new DateTime(2000, 1, 1), timestampNode.Value);
+		Assert.AreEqual("initial", fileNode.Value.FileName);
+		Assert.AreEqual(1, fileNode.Value.FileContents![0]);
+		Assert.AreEqual(2, fileNode.Value.FileContents![1]);
+		Assert.AreEqual(3, fileNode.Value.FileContents![2]);
+		Assert.AreEqual(2, collectionNode.Instances.Count());
+		Assert.AreEqual(1, collectionNode.Instances.First().Tags[IFormNodeBinding.InstanceModelTagName]);
+		Assert.AreEqual(2, collectionNode.Instances.Skip(1).First().Tags[IFormNodeBinding.InstanceModelTagName]);
+		Assert.AreEqual(3, sectionNode.Instance!.Tags[IFormNodeBinding.InstanceModelTagName]);
 
 		// Alter the state in the form and write back.
 		booleanNode.Value = true;
@@ -247,18 +247,18 @@ public class Binding
 
 		form.WriteToBinding();
 
-		Assert.AreEqual(model.BooleanProperty, true);
-		Assert.AreEqual(model.DecimalProperty, 42);
-		Assert.AreEqual(model.DoubleProperty, 42);
-		Assert.AreEqual(model.FloatProperty, 42);
-		Assert.AreEqual(model.LongProperty, 42);
-		Assert.AreEqual(model.IntProperty, 42);
-		Assert.AreEqual(model.TextProperty, "updated");
-		Assert.AreEqual(model.TimestampProperty, new DateTime(2000, 1, 3));
-		Assert.AreEqual(model.FileProperty.FileName, "updated");
-		Assert.AreEqual(model.FileProperty.FileContents![0], 42);
-		Assert.AreEqual(model.CollectionProperty.First(), 4);
-		Assert.AreEqual(model.SectionProperty, 5);
+		Assert.AreEqual(true, model.BooleanProperty);
+		Assert.AreEqual(42, model.DecimalProperty);
+		Assert.AreEqual(42, model.DoubleProperty);
+		Assert.AreEqual(42, model.FloatProperty);
+		Assert.AreEqual(42, model.LongProperty);
+		Assert.AreEqual(42, model.IntProperty);
+		Assert.AreEqual("updated", model.TextProperty);
+		Assert.AreEqual(new DateTime(2000, 1, 3), model.TimestampProperty);
+		Assert.AreEqual("updated", model.FileProperty.FileName);
+		Assert.AreEqual(42, model.FileProperty.FileContents![0]);
+		Assert.AreEqual(4, model.CollectionProperty.First());
+		Assert.AreEqual(5, model.SectionProperty);
 	}
 
 	[TestMethod]
@@ -398,22 +398,22 @@ public class Binding
 
 		// Load the state from the model.
 		form.LoadFromBinding();
-		Assert.AreEqual(booleanNode.Value, false);
-		Assert.AreEqual(decimalNode.Value, 1);
-		Assert.AreEqual(doubleNode.Value, 1);
-		Assert.AreEqual(floatNode.Value, 1);
-		Assert.AreEqual(longNode.Value, 1);
-		Assert.AreEqual(intNode.Value, 1);
-		Assert.AreEqual(textNode.Value, "initial");
-		Assert.AreEqual(timestampNode.Value, new DateTime(2000, 1, 1));
-		Assert.AreEqual(fileNode.Value.FileName, "initial");
-		Assert.AreEqual(fileNode.Value.FileContents![0], 1);
-		Assert.AreEqual(fileNode.Value.FileContents![1], 2);
-		Assert.AreEqual(fileNode.Value.FileContents![2], 3);
-		Assert.AreEqual(collectionNode.Instances.Count(), 2);
-		Assert.AreEqual(collectionNode.Instances.First().Tags[IFormNodeBinding.InstanceModelTagName], 1);
-		Assert.AreEqual(collectionNode.Instances.Skip(1).First().Tags[IFormNodeBinding.InstanceModelTagName], 2);
-		Assert.AreEqual(sectionNode.Instance!.Tags[IFormNodeBinding.InstanceModelTagName], 3);
+		Assert.AreEqual(false, booleanNode.Value);
+		Assert.AreEqual(1, decimalNode.Value);
+		Assert.AreEqual(1, doubleNode.Value);
+		Assert.AreEqual(1, floatNode.Value);
+		Assert.AreEqual(1, longNode.Value);
+		Assert.AreEqual(1, intNode.Value);
+		Assert.AreEqual("initial", textNode.Value);
+		Assert.AreEqual(new DateTime(2000, 1, 1), timestampNode.Value);
+		Assert.AreEqual("initial", fileNode.Value.FileName);
+		Assert.AreEqual(1, fileNode.Value.FileContents![0]);
+		Assert.AreEqual(2, fileNode.Value.FileContents![1]);
+		Assert.AreEqual(3, fileNode.Value.FileContents![2]);
+		Assert.AreEqual(2, collectionNode.Instances.Count());
+		Assert.AreEqual(1, collectionNode.Instances.First().Tags[IFormNodeBinding.InstanceModelTagName]);
+		Assert.AreEqual(2, collectionNode.Instances.Skip(1).First().Tags[IFormNodeBinding.InstanceModelTagName]);
+		Assert.AreEqual(3, sectionNode.Instance!.Tags[IFormNodeBinding.InstanceModelTagName]);
 
 		// Alter the state in the form and write back.
 		booleanNode.Value = true;
@@ -432,18 +432,18 @@ public class Binding
 
 		form.WriteToBinding();
 
-		Assert.AreEqual(model.BooleanProperty, true);
-		Assert.AreEqual(model.DecimalProperty, 42);
-		Assert.AreEqual(model.DoubleProperty, 42);
-		Assert.AreEqual(model.FloatProperty, 42);
-		Assert.AreEqual(model.LongProperty, 42);
-		Assert.AreEqual(model.IntProperty, 42);
-		Assert.AreEqual(model.TextProperty, "updated");
-		Assert.AreEqual(model.TimestampProperty, new DateTime(2000, 1, 3));
-		Assert.AreEqual(model.FileProperty.FileName, "updated");
-		Assert.AreEqual(model.FileProperty.FileContents![0], 42);
-		Assert.AreEqual(model.CollectionProperty.First(), 4);
-		Assert.AreEqual(model.SectionProperty, 5);
+		Assert.AreEqual(true, model.BooleanProperty);
+		Assert.AreEqual(42, model.DecimalProperty);
+		Assert.AreEqual(42, model.DoubleProperty);
+		Assert.AreEqual(42, model.FloatProperty);
+		Assert.AreEqual(42, model.LongProperty);
+		Assert.AreEqual(42, model.IntProperty);
+		Assert.AreEqual("updated", model.TextProperty);
+		Assert.AreEqual(new DateTime(2000, 1, 3), model.TimestampProperty);
+		Assert.AreEqual("updated", model.FileProperty.FileName);
+		Assert.AreEqual(42, model.FileProperty.FileContents![0]);
+		Assert.AreEqual(4, model.CollectionProperty.First());
+		Assert.AreEqual(5, model.SectionProperty);
 	}
 
 	[TestMethod]
@@ -530,22 +530,22 @@ public class Binding
 
 		// Load the state from the model.
 		form.LoadFromBinding();
-		Assert.AreEqual(booleanNode.Value, false);
-		Assert.AreEqual(decimalNode.Value, 1);
-		Assert.AreEqual(doubleNode.Value, 1);
-		Assert.AreEqual(floatNode.Value, 1);
-		Assert.AreEqual(longNode.Value, 1);
-		Assert.AreEqual(intNode.Value, 1);
-		Assert.AreEqual(textNode.Value, "initial");
-		Assert.AreEqual(timestampNode.Value, new DateTime(2000, 1, 1));
-		Assert.AreEqual(fileNode.Value.FileName, "initial");
-		Assert.AreEqual(fileNode.Value.FileContents![0], 1);
-		Assert.AreEqual(fileNode.Value.FileContents![1], 2);
-		Assert.AreEqual(fileNode.Value.FileContents![2], 3);
-		Assert.AreEqual(collectionNode.Instances.Count(), 2);
-		Assert.AreEqual(collectionNode.Instances.First().Tags[IFormNodeBinding.InstanceModelTagName], 1);
-		Assert.AreEqual(collectionNode.Instances.Skip(1).First().Tags[IFormNodeBinding.InstanceModelTagName], 2);
-		Assert.AreEqual(sectionNode.Instance!.Tags[IFormNodeBinding.InstanceModelTagName], 3);
+		Assert.AreEqual(false, booleanNode.Value);
+		Assert.AreEqual(1, decimalNode.Value);
+		Assert.AreEqual(1, doubleNode.Value);
+		Assert.AreEqual(1, floatNode.Value);
+		Assert.AreEqual(1, longNode.Value);
+		Assert.AreEqual(1, intNode.Value);
+		Assert.AreEqual("initial", textNode.Value);
+		Assert.AreEqual(new DateTime(2000, 1, 1), timestampNode.Value);
+		Assert.AreEqual("initial", fileNode.Value.FileName);
+		Assert.AreEqual(1, fileNode.Value.FileContents![0]);
+		Assert.AreEqual(2, fileNode.Value.FileContents![1]);
+		Assert.AreEqual(3, fileNode.Value.FileContents![2]);
+		Assert.AreEqual(2, collectionNode.Instances.Count());
+		Assert.AreEqual(1, collectionNode.Instances.First().Tags[IFormNodeBinding.InstanceModelTagName]);
+		Assert.AreEqual(2, collectionNode.Instances.Skip(1).First().Tags[IFormNodeBinding.InstanceModelTagName]);
+		Assert.AreEqual(3, sectionNode.Instance!.Tags[IFormNodeBinding.InstanceModelTagName]);
 
 		// Alter the state in the form and write back.
 		booleanNode.Value = true;
@@ -564,18 +564,18 @@ public class Binding
 
 		form.WriteToBinding();
 
-		Assert.AreEqual(model.BooleanProperty, true);
-		Assert.AreEqual(model.DecimalProperty, 42);
-		Assert.AreEqual(model.DoubleProperty, 42);
-		Assert.AreEqual(model.FloatProperty, 42);
-		Assert.AreEqual(model.LongProperty, 42);
-		Assert.AreEqual(model.IntProperty, 42);
-		Assert.AreEqual(model.TextProperty, "updated");
-		Assert.AreEqual(model.TimestampProperty, new DateTime(2000, 1, 3));
-		Assert.AreEqual(model.FileProperty.FileName, "updated");
-		Assert.AreEqual(model.FileProperty.FileContents![0], 42);
-		Assert.AreEqual(model.CollectionProperty.First(), 4);
-		Assert.AreEqual(model.SectionProperty, 5);
+		Assert.AreEqual(true, model.BooleanProperty);
+		Assert.AreEqual(42, model.DecimalProperty);
+		Assert.AreEqual(42, model.DoubleProperty);
+		Assert.AreEqual(42, model.FloatProperty);
+		Assert.AreEqual(42, model.LongProperty);
+		Assert.AreEqual(42, model.IntProperty);
+		Assert.AreEqual("updated", model.TextProperty);
+		Assert.AreEqual(new DateTime(2000, 1, 3), model.TimestampProperty);
+		Assert.AreEqual("updated", model.FileProperty.FileName);
+		Assert.AreEqual(42, model.FileProperty.FileContents![0]);
+		Assert.AreEqual(4, model.CollectionProperty.First());
+		Assert.AreEqual(5, model.SectionProperty);
 	}
 
 	[TestMethod]
@@ -616,17 +616,17 @@ public class Binding
 		var collectionField1 = (INumberNode)collectionNode.Instances.First().FindFirst("IntField")!;
 		var collectionField2 = (INumberNode)collectionNode.Instances.Skip(1).First().FindFirst("IntField")!;
 		var sectionField = (INumberNode)sectionNode.Instance!.FindFirst("IntField")!;
-		Assert.AreEqual(collectionField1.Value, 1);
-		Assert.AreEqual(collectionField2.Value, 2);
-		Assert.AreEqual(sectionField.Value, 3);
+		Assert.AreEqual(1, collectionField1.Value);
+		Assert.AreEqual(2, collectionField2.Value);
+		Assert.AreEqual(3, sectionField.Value);
 
 		// Alter the state in the form and write back.
 		collectionField1.Value = 42;
 		collectionField2.Value = 42;
 		sectionField.Value = 42;
 		form.WriteToBinding();
-		Assert.AreEqual(model.CollectionProperty.First(), 42);
-		Assert.AreEqual(model.CollectionProperty.Skip(1).First(), 42);
-		Assert.AreEqual(model.SectionProperty, 42);
+		Assert.AreEqual(42, model.CollectionProperty.First());
+		Assert.AreEqual(42, model.CollectionProperty.Skip(1).First());
+		Assert.AreEqual(42, model.SectionProperty);
 	}
 }

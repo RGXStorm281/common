@@ -62,24 +62,24 @@ public class TreeTraversal
 
 		// Make sure the nodes have been visited in the correct order.
 		// Layer 1
-		Assert.AreEqual(form.Tags[BreadthFirstIndexer.IndexTagName], 0);
-		Assert.AreEqual(booleanNode.Tags[BreadthFirstIndexer.IndexTagName], 1);
-		Assert.AreEqual(textNode.Tags[BreadthFirstIndexer.IndexTagName], 2);
-		Assert.AreEqual(numberNode.Tags[BreadthFirstIndexer.IndexTagName], 3);
-		Assert.AreEqual(fileNode.Tags[BreadthFirstIndexer.IndexTagName], 4);
-		Assert.AreEqual(timestampNode.Tags[BreadthFirstIndexer.IndexTagName], 5);
-		Assert.AreEqual(collectionNode.Tags[BreadthFirstIndexer.IndexTagName], 6);
-		Assert.AreEqual(templateNode.Tags[BreadthFirstIndexer.IndexTagName], 7);
-		Assert.AreEqual(subFormNode.Tags[BreadthFirstIndexer.IndexTagName], 8);
+		Assert.AreEqual(0, form.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(1, booleanNode.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(2, textNode.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(3, numberNode.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(4, fileNode.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(5, timestampNode.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(6, collectionNode.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(7, templateNode.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(8, subFormNode.Tags[BreadthFirstIndexer.IndexTagName]);
 		// Layer 2
-		Assert.AreEqual(collectionInstance1.Tags[BreadthFirstIndexer.IndexTagName], 9);
-		Assert.AreEqual(collectionInstance2.Tags[BreadthFirstIndexer.IndexTagName], 10);
-		Assert.AreEqual(templateInstance.Tags[BreadthFirstIndexer.IndexTagName], 11);
-		Assert.AreEqual(subFormBoolean.Tags[BreadthFirstIndexer.IndexTagName], 12);
+		Assert.AreEqual(9, collectionInstance1.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(10, collectionInstance2.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(11, templateInstance.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(12, subFormBoolean.Tags[BreadthFirstIndexer.IndexTagName]);
 		// Layer 3
-		Assert.AreEqual(collectionInstance1Boolean.Tags[BreadthFirstIndexer.IndexTagName], 13);
-		Assert.AreEqual(collectionInstance2Boolean.Tags[BreadthFirstIndexer.IndexTagName], 14);
-		Assert.AreEqual(templateInstanceBoolean.Tags[BreadthFirstIndexer.IndexTagName], 15);
+		Assert.AreEqual(13, collectionInstance1Boolean.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(14, collectionInstance2Boolean.Tags[BreadthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(15, templateInstanceBoolean.Tags[BreadthFirstIndexer.IndexTagName]);
 	}
 
 	[TestMethod]
@@ -136,24 +136,24 @@ public class TreeTraversal
 		indexer.RunOn(form);
 
 		// Make sure the nodes have been visited in the correct order.
-		Assert.AreEqual(form.Tags[DepthFirstIndexer.IndexTagName], 0);
-		Assert.AreEqual(booleanNode.Tags[DepthFirstIndexer.IndexTagName], 1);
-		Assert.AreEqual(textNode.Tags[DepthFirstIndexer.IndexTagName], 2);
-		Assert.AreEqual(numberNode.Tags[DepthFirstIndexer.IndexTagName], 3);
-		Assert.AreEqual(fileNode.Tags[DepthFirstIndexer.IndexTagName], 4);
-		Assert.AreEqual(timestampNode.Tags[DepthFirstIndexer.IndexTagName], 5);
+		Assert.AreEqual(0, form.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(1, booleanNode.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(2, textNode.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(3, numberNode.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(4, fileNode.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(5, timestampNode.Tags[DepthFirstIndexer.IndexTagName]);
 		// Branch 1
-		Assert.AreEqual(collectionNode.Tags[DepthFirstIndexer.IndexTagName], 6);
-		Assert.AreEqual(collectionInstance1.Tags[DepthFirstIndexer.IndexTagName], 7);
-		Assert.AreEqual(collectionInstance1Boolean.Tags[DepthFirstIndexer.IndexTagName], 8);
-		Assert.AreEqual(collectionInstance2.Tags[DepthFirstIndexer.IndexTagName], 9);
-		Assert.AreEqual(collectionInstance2Boolean.Tags[DepthFirstIndexer.IndexTagName], 10);
+		Assert.AreEqual(6, collectionNode.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(7, collectionInstance1.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(8, collectionInstance1Boolean.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(9, collectionInstance2.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(10, collectionInstance2Boolean.Tags[DepthFirstIndexer.IndexTagName]);
 		// Branch 2
-		Assert.AreEqual(templateNode.Tags[DepthFirstIndexer.IndexTagName], 11);
-		Assert.AreEqual(templateInstance.Tags[DepthFirstIndexer.IndexTagName], 12);
-		Assert.AreEqual(templateInstanceBoolean.Tags[DepthFirstIndexer.IndexTagName], 13);
+		Assert.AreEqual(11, templateNode.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(12, templateInstance.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(13, templateInstanceBoolean.Tags[DepthFirstIndexer.IndexTagName]);
 		// Branch 3
-		Assert.AreEqual(subFormNode.Tags[DepthFirstIndexer.IndexTagName], 14);
-		Assert.AreEqual(subFormBoolean.Tags[DepthFirstIndexer.IndexTagName], 15);
+		Assert.AreEqual(14, subFormNode.Tags[DepthFirstIndexer.IndexTagName]);
+		Assert.AreEqual(15, subFormBoolean.Tags[DepthFirstIndexer.IndexTagName]);
 	}
 }

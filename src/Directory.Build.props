@@ -2,7 +2,8 @@
     <PropertyGroup>
         <Authors>Robin Epple</Authors>
 
-        <TargetFramework>net9.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
+        <FrameworkLibVersion>10.0.16</FrameworkLibVersion>
         <LangVersion>latest</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>

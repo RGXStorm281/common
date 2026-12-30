@@ -60,7 +60,7 @@ public class Cloning
 		Assert.IsFalse(ReferenceEquals(timestampNode, clonedTimestampNode));
 
 		Assert.AreEqual(form.Name, clone.Name);
-		Assert.AreEqual(clone.Parent, null);
+		Assert.AreEqual(null, clone.Parent);
 		Assert.AreEqual(form, form.Root);
 		Assert.AreEqual(clone, clone.Root);
 		Assert.AreEqual(form.IsVisible, clone.IsVisible);

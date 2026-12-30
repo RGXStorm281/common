@@ -1,6 +1,7 @@
 namespace RobinEpple.Common.Forms.Validation;
 
 using IbanNet;
+using IbanNet.Registry;
 using RobinEpple.Common.Forms.Nodes;
 using RobinEpple.Common.SourceGenerators.Abstractions;
 using RobinEpple.Common.Util;
@@ -19,7 +20,7 @@ public partial class IbanValidator(string? errorMessageTemplate = null) : INodeV
 	public const string ErrorKey = nameof(IbanValidator);
 	private readonly string _errorMessageTemplate =
 		errorMessageTemplate ?? Resources.TheValue_CouldNotBeRecognizedAsAValidIban;
-	private readonly IbanParser _parser = new IbanParser(new IbanNet.IbanValidator());
+	private readonly IbanParser _parser = new(IbanRegistry.Default);
 
 	/// <inheritdoc />
 	[GenerateAsyncOverload]

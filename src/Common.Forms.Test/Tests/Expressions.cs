@@ -349,35 +349,35 @@ public class Expressions
 		textNode.Value = "testText";
 		timestampNode.Value = DateTime.Today;
 
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => GetNode<IBooleanNode>("Boolean").EvaluateOn(collectionNode.Instances.First())
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => GetNode<IFileNode>("File").EvaluateOn(collectionNode.Instances.First())
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => GetNode<INumberNode>("Number").EvaluateOn(collectionNode.Instances.First())
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => GetNode<ITextNode>("Text").EvaluateOn(collectionNode.Instances.First())
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => GetNode<ITimestampNode>("Timestamp").EvaluateOn(collectionNode.Instances.First())
 		);
 
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => GetNode<IBooleanNode>("Boolean").EvaluateOn(templateNode.Instance!)
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => GetNode<IFileNode>("File").EvaluateOn(templateNode.Instance!)
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => NumberFieldValue("Number").EvaluateOn(templateNode.Instance!)
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => GetNode<ITextNode>("Text").EvaluateOn(templateNode.Instance!)
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => GetNode<ITimestampNode>("Timestamp").EvaluateOn(templateNode.Instance!)
 		);
 	}
@@ -514,7 +514,7 @@ public class Expressions
 			.Build();
 		var templateNode = (ITemplateNode)form.Nodes.First(node => node.Name == "Section");
 
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => InTemplatedSection("Section", ScopeName()).EvaluateOn(templateNode)
 		);
 	}
@@ -590,23 +590,23 @@ public class Expressions
 		innerTemplateNode.Instantiate(innerTemplateNode.Templates.First());
 
 		// Instance does see neither boolean nor text node in upper scopes.
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => BooleanFieldValue("Boolean").EvaluateOn(innerTemplateNode.Instance!)
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => TextFieldValue("Text").EvaluateOn(innerTemplateNode.Instance!)
 		);
 
 		// Elevate should reject integers smaller than 1.
-		Assert.ThrowsException<InvalidOperationException>(
+		Assert.ThrowsExactly<InvalidOperationException>(
 			() => Elevate(StaticValue(0), BooleanFieldValue("Boolean")).EvaluateOn(innerTemplateNode.Instance!)
 		);
-		Assert.ThrowsException<InvalidOperationException>(
+		Assert.ThrowsExactly<InvalidOperationException>(
 			() => Elevate(StaticValue(0), TextFieldValue("Text")).EvaluateOn(innerTemplateNode.Instance!)
 		);
 
 		// One scope up still no boolean node, but text node is visible.
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => Elevate(StaticValue(1), BooleanFieldValue("Boolean")).EvaluateOn(innerTemplateNode.Instance!)
 		);
 		Assert.AreEqual(
@@ -625,10 +625,10 @@ public class Expressions
 		);
 
 		// There is no parent above the root.
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => Elevate(StaticValue(3), BooleanFieldValue("Boolean")).EvaluateOn(innerTemplateNode.Instance!)
 		);
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => Elevate(StaticValue(3), TextFieldValue("Text")).EvaluateOn(innerTemplateNode.Instance!)
 		);
 	}
@@ -647,7 +647,7 @@ public class Expressions
 		templateNode.Instantiate(templateNode.Templates.First());
 
 		// Instance does not see boolean node in upper scope.
-		Assert.ThrowsException<NodeNotFoundException>(
+		Assert.ThrowsExactly<NodeNotFoundException>(
 			() => BooleanFieldValue("Boolean").EvaluateOn(templateNode.Instance!)
 		);
 

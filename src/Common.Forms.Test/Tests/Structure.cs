@@ -108,24 +108,22 @@ public sealed class Structure
 	public void IdenticalName_ShouldThrowInvalidOperationException()
 	{
 		var builder = new FormBuilder("Test").WithTextNode("Text");
-		Assert.ThrowsException<InvalidOperationException>(() => builder.WithNumberNode("Text"));
+		Assert.ThrowsExactly<InvalidOperationException>(() => builder.WithNumberNode("Text"));
 	}
 
 	[TestMethod]
 	public void InvalidCharacterInName_ShouldThrowInvalidOperationException()
 	{
 		var builder = new FormBuilder("Test");
-		Assert.ThrowsException<InvalidOperationException>(
-			() => builder.WithNumberNode($"Tex{IFormNode.PathSeparator}t")
-		);
-		Assert.ThrowsException<InvalidOperationException>(
+		Assert.ThrowsExactly<InvalidOperationException>(() => builder.WithNumberNode($"Tex{IFormNode.PathSeparator}t"));
+		Assert.ThrowsExactly<InvalidOperationException>(
 			() => builder.WithNumberNode($"Tex{IFormNode.IndexIdentifier.First()}t")
 		);
-		Assert.ThrowsException<InvalidOperationException>(
+		Assert.ThrowsExactly<InvalidOperationException>(
 			() => builder.WithNumberNode($"Tex{IFormNode.IndexIdentifier.Last()}t")
 		);
-		Assert.ThrowsException<InvalidOperationException>(() => builder.WithNumberNode($"$Text"));
-		Assert.ThrowsException<InvalidOperationException>(() => builder.WithNumberNode($"Text "));
+		Assert.ThrowsExactly<InvalidOperationException>(() => builder.WithNumberNode($"$Text"));
+		Assert.ThrowsExactly<InvalidOperationException>(() => builder.WithNumberNode($"Text "));
 	}
 
 	[TestMethod]
@@ -170,7 +168,7 @@ public sealed class Structure
 			(builder, recursiveTemplate) =>
 			{
 				builder.UsePreConfiguredTemplate(recursiveTemplate);
-				Assert.ThrowsException<InvalidOperationException>(() => builder.UseTemplate("Test"));
+				Assert.ThrowsExactly<InvalidOperationException>(() => builder.UseTemplate("Test"));
 			}
 		);
 	}

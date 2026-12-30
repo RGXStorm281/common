@@ -18,7 +18,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new RequireTrueValidator()).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -80,7 +80,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new FileRequiredValidator()).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -142,7 +142,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new NumberRequiredValidator()).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -186,7 +186,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new TextRequiredValidator()).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -278,7 +278,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new TimestampRequiredValidator()).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -322,7 +322,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new TemplateRequiredValidator()).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -368,7 +368,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new MaxFileSizeValidator(2)).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -430,7 +430,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new AllowedFileNameSymbolValidator("abc")).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -492,7 +492,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new FileExtensionValidator(["jpg", "jpeg"])).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -579,7 +579,7 @@ public class Validation
 			.WithTextNode("Text", node => node.UseValidator(new SelectListValidator<decimal?>()))
 			.Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -715,7 +715,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new NumberMinValueValidator(StaticValue<decimal?>(5))).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -837,7 +837,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new NumberMaxValueValidator(StaticValue<decimal?>(5))).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -961,7 +961,7 @@ public class Validation
 			.UseValidator(new TimestampMinValueValidator(StaticValue<DateTime?>(DateTime.Today)))
 			.Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -1096,7 +1096,7 @@ public class Validation
 			.UseValidator(new TimestampMaxValueValidator(StaticValue<DateTime?>(DateTime.Today)))
 			.Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -1229,7 +1229,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new MinLengthValidator(StaticValue<decimal?>(5))).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -1351,7 +1351,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new MaxLengthValidator(StaticValue<decimal?>(5))).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -1473,7 +1473,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new AllowedSymbolValidator("abc")).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -1535,7 +1535,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new EmailValidator()).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -1597,7 +1597,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new PhoneNumberValidator()).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -1685,7 +1685,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new IbanValidator()).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -1747,7 +1747,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new MinCountValidator(StaticValue<decimal?>(5))).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -1898,7 +1898,7 @@ public class Validation
 	{
 		var form = new FormBuilder("Test").UseValidator(new MaxCountValidator(StaticValue<decimal?>(5))).Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]
@@ -2049,7 +2049,7 @@ public class Validation
 			.UseValidator(new FileNameMaxLengthValidator(StaticValue<decimal?>(5)))
 			.Build();
 
-		Assert.ThrowsException<InvalidOperationException>(form.Update);
+		Assert.ThrowsExactly<InvalidOperationException>(form.Update);
 	}
 
 	[TestMethod]

@@ -78,7 +78,7 @@ public partial class Wrappers
 		const string testEmail = "test@mail.de";
 		Email = testEmail;
 		BoundFields.LoadFromBinding();
-		Assert.AreEqual(BoundFieldsWrapper.Email?.Value, testEmail);
+		Assert.AreEqual(testEmail, BoundFieldsWrapper.Email?.Value);
 	}
 
 	public IForm Substructure { get; private set; }
